@@ -40,6 +40,9 @@ namespace VRDiagnostics
 
             if (statusText != null)
                 statusText.text = "Checking systems...";
+
+            // Auto-start onboarding when scene loads
+            StartOnboarding();
         }
 
         /// <summary>
@@ -164,8 +167,29 @@ namespace VRDiagnostics
             if (SessionManager.Instance != null)
                 SessionManager.Instance.StartSession();
 
+            // Start all biometric recording
+            BiometricSynchronizer.StartRecording();
+
+            if (HeartRateCapture.Instance != null)
+                HeartRateCapture.Instance.StartCapture();
+
+            if (SpeechActivityLogger.Instance != null)
+                SpeechActivityLogger.Instance.StartLogging();
+
+            var eyeTracker = FindAnyObjectByType<EyeTrackingManager>();
+            if (eyeTracker != null)
+                eyeTracker.StartTracking();
+
+            // Calibrate seated height for stand-up detection
+            var standUpDetector = FindAnyObjectByType<StandUpDetector>();
+            if (standUpDetector != null)
+                standUpDetector.CalibrateSeatedHeight();
+
             if (ScenarioManager.Instance != null)
-                ScenarioManager.Instance.StartScenario();
+            {
+                ScenarioManager.Instance.StartScenario();       // → Onboarding state
+                ScenarioManager.Instance.AdvanceToNextState();   // → Task1_Intro state
+            }
 
             OnOnboardingComplete?.Invoke();
             Debug.Log("[OnboardingManager] Onboarding complete. Scenario started.");

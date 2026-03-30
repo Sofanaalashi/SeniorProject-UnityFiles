@@ -115,6 +115,12 @@ namespace VRDiagnostics
             {
                 SpeechDetector.Instance.FlushToSession(session);
             }
+
+            // Collect heart rate data
+            if (HeartRateCapture.Instance != null)
+            {
+                HeartRateCapture.Instance.FlushToSession(session);
+            }
         }
     }
 }
