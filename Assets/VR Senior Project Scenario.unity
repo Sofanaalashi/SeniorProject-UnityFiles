@@ -16745,9 +16745,15 @@ MonoBehaviour:
   - {fileID: 450347705}
   minStaggerDelay: 0.2
   maxStaggerDelay: 1
-  clipWhatsYourOpinion: {fileID: 0}
-  clipThatMakesSense: {fileID: 0}
-  clipWhisper: {fileID: 0}
+  clipWhatsYourOpinion: {fileID: 8300000, guid: a117da1d94afa4b50b6443f05a10210a, type: 3}
+  clipThatMakesSense: {fileID: 8300000, guid: f8448e80692a94ec6bebb6ca9de3d45f, type: 3}
+  clipWhisper: {fileID: 8300000, guid: dc423b29143c94209a84a72446df924f, type: 3}
+  clipConvoPart1: {fileID: 8300000, guid: fb4eba100c880455682272ee437ba91c, type: 3}
+  clipConvoPart2: {fileID: 8300000, guid: 4dff39dc957ec4d84acd93cc1448ed8b, type: 3}
+  clipConvoPart3: {fileID: 8300000, guid: 118f1821cebde425d9881f4dd52f3806, type: 3}
+  clipChatterBackground: {fileID: 8300000, guid: dc423b29143c94209a84a72446df924f, type: 3}
+  clipUnsuccessfulReply: {fileID: 8300000, guid: bad1c10134a1745de8683b5d1c946911, type: 3}
+  clipClapping: {fileID: 8300000, guid: 813ca22f1ed3e4ccfa786d5a0a8060e5, type: 3}
 --- !u!4 &862617331
 Transform:
   m_ObjectHideFlags: 0
@@ -30601,7 +30607,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d1b9135ec4e8055438e62b885d1f814a, type: 3}
       propertyPath: m_Name
-      value: Adult_Female_Body_01
+      value: Teacher
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -33640,13 +33646,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VRDiagnostics.TeacherController
   audioSource: {fileID: 0}
-  dialogueIntroduceStudent: {fileID: 0}
-  dialogueAlrightThankYou: {fileID: 0}
-  dialogueNiceToMeetYou: {fileID: 0}
-  dialogueGroupExercise: {fileID: 0}
-  dialoguePresentKeyPoint: {fileID: 0}
-  dialogueThankYouClear: {fileID: 0}
-  dialogueTakeYourTime: {fileID: 0}
+  dialogueIntroduceStudent: {fileID: 8300000, guid: 3a1a2178759eb4081beaf784af7e6232, type: 3}
+  dialogueAlrightThankYou: {fileID: 8300000, guid: 733b8173de0464d04890132299c2c281, type: 3}
+  dialogueNiceToMeetYou: {fileID: 8300000, guid: b28aef62d94174848ae5b2824c94e4c7, type: 3}
+  dialogueGroupExercise: {fileID: 8300000, guid: 9cc57b99e6d6f423a8d540f26aaff449, type: 3}
+  dialoguePresentKeyPoint: {fileID: 8300000, guid: 9fea3e08d4e874b599c38bee2ff470a8, type: 3}
+  dialogueThankYouClear: {fileID: 8300000, guid: 15b9039c9c52a42c686a46b3d43963f1, type: 3}
+  dialogueTakeYourTime: {fileID: 8300000, guid: 7906458e627864eb3972022a77c31c85, type: 3}
   pauseBeforeResponse: 2
   unsuccessfulPauseDuration: 4
   pointTrigger: Point
