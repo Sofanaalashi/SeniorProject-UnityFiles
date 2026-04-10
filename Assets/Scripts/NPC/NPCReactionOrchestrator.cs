@@ -77,6 +77,15 @@ namespace VRDiagnostics
         }
 
         /// <summary>
+        /// Play Task 2 unsuccessful response when user doesn't participate.
+        /// </summary>
+        public void PlayGroupUnsuccessfulResponse()
+        {
+            if (studentGroup != null)
+                studentGroup.PlayGroupUnsuccessfulResponse();
+        }
+
+        /// <summary>
         /// Play Task 3 reactions: teacher response + student reactions.
         /// </summary>
         public void PlayTask3Reactions(ResponseResult result, Action onComplete = null)

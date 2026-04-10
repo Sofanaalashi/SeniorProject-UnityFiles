@@ -184,8 +184,13 @@ namespace VRDiagnostics
                 SessionManager.Instance.RecordTaskResult("Task2_WorkWithTeam", result == ResponseResult.Successful, totalSpeech, taskDuration);
 
             // Play peer response
-            if (result == ResponseResult.Successful && NPCReactionOrchestrator.Instance != null)
-                NPCReactionOrchestrator.Instance.PlayGroupPositiveResponse();
+            if (NPCReactionOrchestrator.Instance != null)
+            {
+                if (result == ResponseResult.Successful)
+                    NPCReactionOrchestrator.Instance.PlayGroupPositiveResponse();
+                else
+                    NPCReactionOrchestrator.Instance.PlayGroupUnsuccessfulResponse();
+            }
 
             yield return new WaitForSeconds(3f);
 

@@ -24,6 +24,22 @@ namespace VRDiagnostics
         [Tooltip("Whisper sound effect")]
         [SerializeField] private AudioClip clipWhisper;
 
+        [Header("Task 2 — Group Conversation")]
+        [Tooltip("Group conversation part 1")]
+        [SerializeField] private AudioClip clipConvoPart1;
+        [Tooltip("Group conversation part 2")]
+        [SerializeField] private AudioClip clipConvoPart2;
+        [Tooltip("Group conversation part 3")]
+        [SerializeField] private AudioClip clipConvoPart3;
+        [Tooltip("Background student chatter")]
+        [SerializeField] private AudioClip clipChatterBackground;
+        [Tooltip("Student reply when user doesn't participate")]
+        [SerializeField] private AudioClip clipUnsuccessfulReply;
+
+        [Header("Task 3 — Presentation")]
+        [Tooltip("Quiet clapping after successful presentation")]
+        [SerializeField] private AudioClip clipClapping;
+
         private List<NPCController> allClassroomNPCs = new List<NPCController>();
 
         private void Start()
@@ -119,13 +135,65 @@ namespace VRDiagnostics
 
         private IEnumerator GroupDiscussionSequence()
         {
+            // Play background chatter
+            AudioSource bgSource = null;
+            if (clipChatterBackground != null)
+            {
+                bgSource = gameObject.AddComponent<AudioSource>();
+                bgSource.clip = clipChatterBackground;
+                bgSource.spatialBlend = 0.5f;
+                bgSource.volume = 0.3f;
+                bgSource.loop = true;
+                bgSource.Play();
+            }
+
             // Students at table start discussing
             foreach (var npc in groupTableNPCs)
             {
                 npc.SetBehaviorDelayed(NPCBehavior.Discuss, Random.Range(0f, 0.5f));
             }
 
-            yield return new WaitForSeconds(3f);
+            // Play conversation parts in sequence
+            if (groupTableNPCs.Count >= 3)
+            {
+                // Part 1
+                if (clipConvoPart1 != null)
+                {
+                    groupTableNPCs[0].SetBehavior(NPCBehavior.Talk);
+                    PlayClipAtNPC(groupTableNPCs[0], clipConvoPart1);
+                    yield return new WaitForSeconds(clipConvoPart1.length + 0.5f);
+                    groupTableNPCs[0].SetBehavior(NPCBehavior.Discuss);
+                }
+
+                // Part 2
+                if (clipConvoPart2 != null)
+                {
+                    groupTableNPCs[1].SetBehavior(NPCBehavior.Talk);
+                    PlayClipAtNPC(groupTableNPCs[1], clipConvoPart2);
+                    yield return new WaitForSeconds(clipConvoPart2.length + 0.5f);
+                    groupTableNPCs[1].SetBehavior(NPCBehavior.Discuss);
+                }
+
+                // Part 3
+                if (clipConvoPart3 != null)
+                {
+                    groupTableNPCs[2].SetBehavior(NPCBehavior.Talk);
+                    PlayClipAtNPC(groupTableNPCs[2], clipConvoPart3);
+                    yield return new WaitForSeconds(clipConvoPart3.length + 0.5f);
+                    groupTableNPCs[2].SetBehavior(NPCBehavior.Discuss);
+                }
+            }
+            else
+            {
+                yield return new WaitForSeconds(3f);
+            }
+
+            // Stop background chatter
+            if (bgSource != null)
+            {
+                bgSource.Stop();
+                Destroy(bgSource);
+            }
 
             // Students turn to look at user
             foreach (var npc in groupTableNPCs)
@@ -154,6 +222,19 @@ namespace VRDiagnostics
                 var responder = groupTableNPCs[1];
                 responder.SetBehavior(NPCBehavior.Nod);
                 PlayClipAtNPC(responder, clipThatMakesSense);
+            }
+        }
+
+        /// <summary>
+        /// Task 2: Peer responds when user doesn't participate.
+        /// </summary>
+        public void PlayGroupUnsuccessfulResponse()
+        {
+            if (groupTableNPCs.Count > 0 && clipUnsuccessfulReply != null)
+            {
+                var responder = groupTableNPCs[0];
+                responder.SetBehavior(NPCBehavior.Talk);
+                PlayClipAtNPC(responder, clipUnsuccessfulReply);
             }
         }
 
@@ -193,6 +274,12 @@ namespace VRDiagnostics
             foreach (var npc in nodders)
             {
                 npc.SetBehaviorDelayed(NPCBehavior.Nod, Random.Range(minStaggerDelay, maxStaggerDelay));
+            }
+
+            // Play quiet clapping
+            if (clipClapping != null)
+            {
+                AudioSource.PlayClipAtPoint(clipClapping, transform.position);
             }
         }
 
