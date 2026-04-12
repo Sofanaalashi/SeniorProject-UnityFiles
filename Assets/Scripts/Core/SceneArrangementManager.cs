@@ -39,8 +39,14 @@ namespace VRDiagnostics
 
         private void Start()
         {
-            // Start in classroom arrangement
-            SwitchToClassroom();
+            // Start in classroom arrangement — enable/disable objects only
+            // Do NOT move XR Rig on start — let it use its scene position
+            if (classroomArrangement != null)
+                classroomArrangement.SetActive(true);
+            if (roundTableArrangement != null)
+                roundTableArrangement.SetActive(false);
+            IsClassroomActive = true;
+            Debug.Log("[SceneArrangementManager] Classroom arrangement activated (no XR Rig move on start).");
         }
 
         /// <summary>
