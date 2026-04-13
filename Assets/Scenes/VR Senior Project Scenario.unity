@@ -9010,6 +9010,7 @@ GameObject:
   - component: {fileID: 475466898}
   - component: {fileID: 475466897}
   - component: {fileID: 475466900}
+  - component: {fileID: 475466901}
   m_Layer: 0
   m_Name: XR Origin (VR)
   m_TagString: Untagged
@@ -9057,7 +9058,7 @@ Transform:
   m_GameObject: {fileID: 475466896}
   serializedVersion: 2
   m_LocalRotation: {x: -0.07372945, y: -0.017978055, z: 0.0013457129, w: -0.9971153}
-  m_LocalPosition: {x: -0.9415162, y: 1.0729976, z: -10.84333}
+  m_LocalPosition: {x: -1.34, y: 0.993, z: -10.306}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -9150,6 +9151,18 @@ MonoBehaviour:
   _readOnlyWideMotionModeHandPosesEnabled: 0
   wideMotionModeHandPosesEnabled: 0
   dynamicResolutionVersion: 1
+--- !u!114 &475466901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 475466896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab7841b4ed4724a4f960ce6e6cb24564, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestroyTrackables
 --- !u!1001 &477250863
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21002,7 +21015,7 @@ Transform:
   m_GameObject: {fileID: 1093476180}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.403, y: -0.17, z: 2.312}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -30238,7 +30251,7 @@ Transform:
   m_GameObject: {fileID: 1698348271}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 1.201, y: -0.17, z: 2.349}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -32870,7 +32883,7 @@ Transform:
   m_GameObject: {fileID: 1781208424}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.778, y: -0.08, z: 2.176}
+  m_LocalPosition: {x: 0.833, y: -0.08, z: 2.346}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
